@@ -1,0 +1,67 @@
+{
+  "file": "AI_Engineering_CH01_1.1-1.2_Integrated_Rev3.docx",
+  "tables": 15,
+  "drawings": 20,
+  "media_files": 21,
+  "math_objects": 2,
+  "math_text_for_review": [
+    "P(xₜ | x₁, x₂, …, xₜ₋₁)",
+    "P(xₜ | x₁, x₂, …, xₜ₋₁)"
+  ],
+  "tables_with_header": 15,
+  "explicit_font_slots": {
+    "word/document.xml": [
+      {
+        "slots": [
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR"
+        ],
+        "count": 445
+      }
+    ],
+    "word/styles.xml": [
+      {
+        "slots": [
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR"
+        ],
+        "count": 498
+      }
+    ],
+    "word/stylesWithEffects.xml": [
+      {
+        "slots": [
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR"
+        ],
+        "count": 464
+      }
+    ],
+    "word/numbering.xml": [
+      {
+        "slots": [
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR",
+          "Noto Sans KR"
+        ],
+        "count": 4
+      }
+    ]
+  },
+  "explicit_font_mismatches": [],
+  "footer_fields": [
+    "PAGE"
+  ],
+  "limitations": [
+    "Only explicit w:rFonts inspected; inherited/effective fonts, fonts inside images and renderer substitutions require separate review.",
+    "Equation text is not semantic verification.",
+    "No source content mapping or page layout verification."
+  ]
+}
