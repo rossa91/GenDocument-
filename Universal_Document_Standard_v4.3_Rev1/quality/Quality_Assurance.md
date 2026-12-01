@@ -1,4 +1,4 @@
-# Universal v4.1 — 07_Quality_Assurance
+# 품질 검수
 
 ## 10. Rendering & Quality Assurance
 
@@ -113,7 +113,7 @@ Chapter마다 콘텐츠가 다르므로 요소의 절대적인 세로 위치까�
 
 
 ## v4.1 필수 추가 검수
-[Render Verification](Render_Verification.md)의 F1–F7 및 [Style Contract](../core/Style_Contract.md)를 실제 적용한다. 구조 검사 결과만으로 이미지·수식·폰트·페이지 QA를 완료 처리하지 않는다. Rev3 재발 방지 사례는 [Rev3 Pilot 리뷰](Rev3_Pilot_Review.md) 참고.
+[Render Verification](Render_Verification.md)의 F1–F7 및 [Style Contract](../core/Style_Contract.md)를 실제 적용한다. 구조 검사 결과만으로 이미지·수식·폰트·페이지 QA를 완료 처리하지 않는다. 과거 결함의 맥락이 필요할 때 [Rev3 Pilot 기록](Rev3_Pilot_Review.md)을 참고한다. 현재 파일의 게이트 판정은 실제 렌더와 원본 대조로 기록한다.
 
 
 ## v4.3 교재 스타일 추가 검수

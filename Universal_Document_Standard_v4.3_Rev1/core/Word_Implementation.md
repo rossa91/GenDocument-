@@ -1,4 +1,4 @@
-# Universal v4.3 — 06_Word_Implementation
+# Word 구현 규격
 
 ## 09. Microsoft Word 구현 요구사항
 
@@ -37,7 +37,7 @@
 [MAIN의 템플릿 선택](../MAIN.md#3-템플릿비교-시안도구)에 따라 작업 사본을 선택한다. 패키지 기본 Master를 선택한 경우 예시 본문을 제거하고 스타일·구역·바닥글을 유지한다. 프로젝트 메타데이터를 작업 범위에 맞게 바꾼다. 코드와 프롬프트는 편집 가능한 문단, 수식은 OMML 우선, 정확한 복원이 불가능한 수식은 영역 이미지와 제한 기록을 사용한다. Heading 4와 Part Label을 추가 지원한다. 템플릿은 자동 변환기가 아니며 실제 구현 및 검수 필요.
 
 ## v4.3 implementation contract
-[Style Contract](Style_Contract.md) 적용. Font strict 정책은 Profile의 과거 고정폭 예시보다 우선. 템플릿은 정확한 Noto Sans KR 속성을 지정하되 해당 폰트가 없으면 승인 불가. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. Table paragraph 1.15배, 셀 여백을 명시하고 표 후 문단과 간격을 확보. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
+[Style Contract](Style_Contract.md) 적용. 글꼴 지정·고정폭 예외 및 승인 판정은 Style Contract의 글꼴 계약을 따른다. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. 표 행간·셀 여백·표 뒤 문단 간격은 Style Contract의 레이아웃 계약을 적용한다. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
 
 ## 퀴즈 구현 세부 규칙
 - `Quiz Question`, `Quiz Option`, `Quiz Hint`, `Quiz Explanation Card` 스타일을 분리한다.

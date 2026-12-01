@@ -1,5 +1,5 @@
 # AI Engineering 교재 리비전 요청 예시
-첨부 ZIP의 MAIN.md를 Entry Point로 사용하고 필수 모듈을 실제로 읽어주세요. 현재 DOCX 결과물은 전반적으로 유지하되, 아래 스타일만 리비전해주세요.
+[MAIN.md](../MAIN.md)의 입력 형식과 읽기 순서를 적용해주세요. 현재 DOCX 결과물은 전반적으로 유지하되, 아래 스타일만 리비전해주세요.
 
 ## Revision Scope
 - 복습 문제 선택지를 `① ② ③ ④` 형태의 원형 숫자로 변경
@@ -10,7 +10,7 @@
 ## Configuration
 - Project: AI Engineering
 - Profile: Technical_Textbook
-- Mode: Editorial_Revision
+- Mode: Format_Only
 - Scope: Quiz and Code Style Only
 - Font_Family: Noto Sans KR
 - Font_Mode: strict
@@ -28,5 +28,5 @@
 4. 코드 블록은 실제 편집 가능한 텍스트여야 하며 이미지로 대체하지 마세요.
 5. 최종 DOCX를 렌더링하여 퀴즈와 코드 블록의 시각적 결과를 확인한 뒤 제출하세요.
 
-## v4.3 추가 요청
-MAIN.md 및 신규 필수 모듈을 적용하고 의미 단위별 페이지 계획을 작성한다. Good Prompt 파랑, Bad Prompt 빨강, Checklist 박스를 구현한다. 각 H2 절은 명시적 Page Break로 시작하고 통합본 목차↔제목 자체 링크를 연결하며 별도 복귀 문구를 제거한다. 상태 및 수식 보존, 페이지별 평가, 실제 렌더 및 수정 후 재렌더를 수행한다. 기존 승인 콘텐츠와 글꼴/퀴즈/코드 스타일 유지. 단독본 목차 없음은 링크 N/A.
+## 페이지와 최종 검수
+선택된 교재 프로필에 따라 의미 단위별 페이지 계획을 작성한다. Good Prompt 파랑, Bad Prompt 빨강, Checklist 박스를 구현한다. 각 H2 절은 명시적 Page Break로 시작하고 통합본 목차↔제목 자체 링크를 연결하며 별도 복귀 문구를 제거한다. 상태 및 수식 보존, 페이지별 평가, 실제 렌더 및 수정 후 재렌더를 수행한다. 기존 승인 콘텐츠와 글꼴/퀴즈/코드 스타일 유지. 단독본 목차 없음은 링크 N/A.

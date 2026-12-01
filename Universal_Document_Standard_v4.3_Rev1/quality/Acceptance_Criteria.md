@@ -12,7 +12,7 @@ C Render: 최종 DOCX 전체 렌더링 및 페이지별 검사, 수정 후 재�
 
 프로필은 해당 Pilot의 실제 Word, 전 페이지 렌더와 사용자 승인을 확인한 후 approved로 전환한다. 패키지 출고 시에는 미승인 후보 상태다.
 
-## v4.3 mandatory gates
+## 필수 검수
 [Render Verification](Render_Verification.md)의 F1–F12를 A/B/C 게이트에 포함한다. 특히 글꼴 지정과 실렌더 불일치 및 수식 의미 오류는 치명적 실패. 미검수 항목이 하나라도 필수이면 최종 승인 보류. Figure가 충분히 선명하지 않거나 원본의 중요한 내용이 이미지에만 묻혀 있으면 재검토. 사용자 허용된 예외는 근거와 영향 기록. 기존 교재/보고서 회귀 검증 완료를 주장하지 않는다.
 
 ### 교재 전용 스타일 게이트
@@ -21,8 +21,8 @@ C Render: 최종 DOCX 전체 렌더링 및 페이지별 검사, 수정 후 재�
 - 코드 예시는 다크 코드 카드로 렌더하고 [Style Contract의 코드 강조 기준](../core/Style_Contract.md)에 따라 적용 가능한 유형의 색 구분을 확인한다.
 - 코드가 이미지로 삽입되면 실패로 처리한다.
 
-## v4.3 Page Gate
-[Page Quality Evaluator](Page_Quality_Evaluator.md) 평균≥90, 최저≥80 및 기존 [Document Evaluator](Document_Evaluator.md)≥90, 모든 기존 필수 게이트 PASS. 교재 통합본 H2 명시적 Page Break 및 실제 새 페이지 시작, 목차↔제목 링크, 별도 복귀 문구 제거; 단독본 목차 없음은 N/A. Good/Bad 파랑/빨강, Checklist 박스, 기존 퀴즈/코드 스타일 검증. 전체 상태 매핑 및 계산 규칙 대조. 밀도 경고는 조사 및 예외 기록 필요. 미검수 필수 조건은 승인 보류.
+## 페이지 합격 기준
+[Page Quality Evaluator](Page_Quality_Evaluator.md) 평균≥90, 최저≥80 및 기존 [Document Evaluator](Document_Evaluator.md)≥90, 모든 기존 필수 게이트 PASS. 교재의 H2 시작과 통합본 목차↔절 제목은 [F9](Render_Verification.md#추가-렌더-증거)로 검수한다. Good/Bad 파랑/빨강, Checklist 박스, 기존 퀴즈/코드 스타일 검증. 전체 상태 매핑 및 계산 규칙 대조. 밀도 경고는 조사 및 예외 기록 필요. 미검수 필수 조건은 승인 보류.
 
 ## Rev.1 Icon Gate
 F12 필수: 깨진/누락된 아이콘 및 상태 불일치 0건, 적용되는 모든 상태와 체크박스 기능 검증. 결함 또는 필수 미검수 시 최종 승인 보류. 점수로 상쇄 불가. 적용 객체가 없을 때만 근거 있는 N/A.
