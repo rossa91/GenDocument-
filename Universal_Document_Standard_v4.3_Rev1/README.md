@@ -1,5 +1,5 @@
 # Universal Document Standard v4.3
-Rev3 교재 Pilot 리뷰와 사용자의 추가 스타일 요청을 반영한 범용 규격 개정판. MAIN.md부터 시작한다. 기존 v3.0 원본 8개 MD는 legacy/에 그대로 보존하며 실행하지 않는다. Core/Profiles/Workflows/Quality 모듈을 분리한다. 이 ZIP은 프롬프트/규격/템플릿과 일부 구조 검사 도구이며 자동 변환 프로그램은 아니다.
+Rev3 교재 Pilot 리뷰와 사용자의 추가 스타일 요청을 반영한 범용 규격 개정판. [MAIN.md](MAIN.md)부터 시작한다. 기존 v3.0 원본 8개 MD는 legacy/에 그대로 보존하며 실행하지 않는다. Core/Profiles/Workflows/Quality 모듈을 분리한다. 이 ZIP은 프롬프트/규격/템플릿과 일부 구조 검사 도구이며 자동 변환 프로그램은 아니다.
 
 ## v4.3 추가 변경 사항
 - 복습 문제 선택지 표기를 `① ② ③ ④` 중심의 원형 숫자 스타일로 기본화
@@ -20,7 +20,7 @@ Rev3 교재 Pilot 리뷰와 사용자의 추가 스타일 요청을 반영한 �
 사용 예시: examples/AI_Engineering_Request.md, examples/AI_Engineering_Revision_Request.md. 원본 PDF/DOCX는 별도 첨부한다.
 
 ## v4.3 변경 사항
-Page_Composition, Page_Layout_Optimization, Page_Quality_Evaluator 신규 필수 모듈. 6개 PL 패턴, 적응형 Figure 폭, 비교 상태 패널, 교재 H2 명시적 Page Break 및 제목 자체 복귀 링크, Good/Bad 컬러, Checklist 박스 적용. 기존 바이너리 템플릿 및 참고 이미지/legacy/구조 검사 도구는 그대로 유지했다. 실제 교재에 적용한 Word 렌더 검증은 별도 작업이며 이 ZIP의 구조 검증과 구분한다. 시작은 MAIN.md, 변경 이력은 CHANGELOG_v4.3.md 참조.
+Page_Composition, Page_Layout_Optimization, Page_Quality_Evaluator 신규 필수 모듈. 6개 PL 패턴, 적응형 Figure 폭, 비교 상태 패널, 교재 H2 명시적 Page Break 및 제목 자체 복귀 링크, Good/Bad 컬러, Checklist 박스 적용. 기존 바이너리 템플릿 및 참고 이미지/legacy/구조 검사 도구는 그대로 유지했다. 실제 교재에 적용한 Word 렌더 검증은 별도 작업이며 이 ZIP의 구조 검증과 구분한다. 시작은 MAIN.md, 변경 이력은 [CHANGELOG_v4.3.md](CHANGELOG_v4.3.md) 참조.
 
 ## v4.3 Rev.1
 Output Validation의 X 박스 재발 방지를 위한 공통 `core/Icon_Rendering_Standard.md` 및 F12 필수 게이트 추가. 기존 v4.3 페이지 구성과 스타일 및 템플릿 유지. MAIN.md에서 모든 규칙을 로딩한다. 이 개정은 패키지 구조 검증이며 실제 교재 재렌더 검증과 구분된다.

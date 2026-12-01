@@ -113,7 +113,7 @@ Chapter마다 콘텐츠가 다르므로 요소의 절대적인 세로 위치까�
 
 
 ## v4.1 필수 추가 검수
-`Render_Verification.md`의 F1–F7 및 `core/Style_Contract.md`를 실제 적용한다. 구조 검사 결과만으로 이미지·수식·폰트·페이지 QA를 완료 처리하지 않는다. Rev3 재발 방지 사례는 `quality/Rev3_Pilot_Review.md` 참고.
+[Render Verification](Render_Verification.md)의 F1–F7 및 [Style Contract](../core/Style_Contract.md)를 실제 적용한다. 구조 검사 결과만으로 이미지·수식·폰트·페이지 QA를 완료 처리하지 않는다. Rev3 재발 방지 사례는 [Rev3 Pilot 리뷰](Rev3_Pilot_Review.md) 참고.
 
 
 ## v4.3 교재 스타일 추가 검수
@@ -124,7 +124,7 @@ Chapter마다 콘텐츠가 다르므로 요소의 절대적인 세로 위치까�
 - 코드 블록이 실제 편집 가능한 텍스트이며 복사 가능하고, 이미지가 아닌가?
 
 ## v4.3 페이지 구성 QA
-Page_Composition, Page_Layout_Optimization, Page_Quality_Evaluator와 F8–F11 적용. 전체 페이지의 밀도/완결성/가독성 증거 기록. 필수 H2 break는 제거 대상이 아니다. 체크리스트/Good·Bad Prompt 스타일 및 원본 상태 매핑 확인. 교재 외 Profile은 공통 페이지 품질 기준을 적용하되 교재 전용 탐색/스타일은 강제하지 않는다.
+[Page Composition](../core/Page_Composition.md), [Page Layout Optimization](../workflows/Page_Layout_Optimization.md), [Page Quality Evaluator](Page_Quality_Evaluator.md)와 F8–F11 적용. 전체 페이지의 밀도/완결성/가독성 증거 기록. 필수 H2 break는 제거 대상이 아니다. 체크리스트/Good·Bad Prompt 스타일 및 원본 상태 매핑 확인. 교재 외 Profile은 공통 페이지 품질 기준을 적용하되 교재 전용 탐색/스타일은 강제하지 않는다.
 
 ## Rev.1 공통 아이콘 검사
-`../core/Icon_Rendering_Standard.md` 및 F12 적용. Figure 내부의 글리프 누락, X 박스, 의도된 실패 X, 체크 상태와 판정 상태를 구별하여 확인한다. 수정 후 재렌더 증거 및 실제 Content Control 조작 검증 여부를 남긴다.
+[Icon Rendering Standard](../core/Icon_Rendering_Standard.md)와 [Render Verification](Render_Verification.md)의 F12를 적용합니다. 화면 증거, 수정 후 재렌더 및 실제 Content Control 조작 검증 여부를 남깁니다.

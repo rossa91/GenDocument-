@@ -50,6 +50,6 @@ Chapter 전체를 요청하면 모든 확정 Section을 순서대로 수록하�
 예시는 다른 절에도 적용할 수 있는 편집 기준입니다. 원문의 정보량과 독자가 확인할 내용에 맞춰 형식을 결정해주세요.
 
 ## v4.1 콘텐츠 재생성
-`workflows/Content_Regeneration.md`를 따른다. 문장 재작성과 기술 내용 추가는 별도 권한이다. 재생성은 원본 기반 완전한 재구성이 기본이며 외부 조사와 오류 정정은 기본 금지. 1.5의 시장 조사 예시는 Business Report에만 적용한다.
+[Content Regeneration](../workflows/Content_Regeneration.md)을 따른다. 문장 재작성과 기술 내용 추가는 별도 권한이다. 재생성은 원본 기반 완전한 재구성이 기본이며 외부 조사와 오류 정정은 기본 금지. 1.5의 시장 조사 예시는 Business Report에만 적용한다.
 
 내부 절 참조: 6.4는 core/Visual_Standard.md, 6.5는 profiles/Business_Report.md의 보고서 전용 규칙, 8.4는 core/Citation_Standard.md를 의미한다. 교재 및 명세에서는 각 Profile의 정보 위계를 적용한다.

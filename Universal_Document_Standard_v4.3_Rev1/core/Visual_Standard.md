@@ -58,4 +58,4 @@ PDF에 포함된 Figure는 외부 검색보다 원본 객체·영역 추출 우�
 Page_Composition의 S/M/L/XL 및 Multi-state 규칙 적용. 승인 원본 이미지 크롭 금지; 새 파생 도식의 무의미한 여백만 의미 보존 조건으로 정리 가능. 패널별 원본 Figure ID와 상태 ID 매핑, 실제 라벨 판독 확인. 모든 계산기 조합은 정의역 및 계산/판정 규칙으로 재현 가능해야 하며 사용자 명시 요구 우선.
 
 ## Rev.1 아이콘 렌더링
-`Icon_Rendering_Standard.md` 필수 적용. 정적 상태/선택 아이콘의 폰트 특수문자 사용 금지, 직접 그린 벡터 도형 우선 및 호환성 검증된 PNG 대체 허용. 승인 Figure 안의 깨진 아이콘은 원본 매핑 및 의미 보존 하에 국소 복구한다. 모든 상태와 범례를 유지한다.
+[Icon Rendering Standard](Icon_Rendering_Standard.md)의 정적 도형 구현과 승인 Figure의 아이콘 복구 절차를 적용합니다. 모든 상태와 범례를 유지합니다.

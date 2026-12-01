@@ -34,10 +34,10 @@
 최종 사용자가 Microsoft Word에서 콘텐츠를 추가하거나 수정하더라도 문서의 디자인 체계가 유지되도록 제작해주세요.
 
 ## 템플릿 사용
-`templates/Master_Template.docx`를 복사하여 예시 본문을 제거하고 스타일·구역·바닥글을 유지한다. 프로젝트 메타데이터를 실제 값으로 바꾼다. 코드와 프롬프트는 편집 가능한 문단, 수식은 OMML 우선, 정확한 복원이 불가능한 수식은 영역 이미지와 제한 기록을 사용한다. Heading 4와 Part Label을 추가 지원한다. 템플릿은 자동 변환기가 아니며 실제 구현 및 검수 필요.
+[MAIN의 템플릿 선택](../MAIN.md#3-템플릿비교-시안도구)에 따라 작업 사본을 선택한다. 패키지 기본 Master를 선택한 경우 예시 본문을 제거하고 스타일·구역·바닥글을 유지한다. 프로젝트 메타데이터를 작업 범위에 맞게 바꾼다. 코드와 프롬프트는 편집 가능한 문단, 수식은 OMML 우선, 정확한 복원이 불가능한 수식은 영역 이미지와 제한 기록을 사용한다. Heading 4와 Part Label을 추가 지원한다. 템플릿은 자동 변환기가 아니며 실제 구현 및 검수 필요.
 
 ## v4.3 implementation contract
-`Style_Contract.md` 적용. Font strict 정책은 Profile의 과거 고정폭 예시보다 우선. 템플릿은 정확한 Noto Sans KR 속성을 지정하되 해당 폰트가 없으면 승인 불가. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. Table paragraph 1.15배, 셀 여백을 명시하고 표 후 문단과 간격을 확보. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
+[Style Contract](Style_Contract.md) 적용. Font strict 정책은 Profile의 과거 고정폭 예시보다 우선. 템플릿은 정확한 Noto Sans KR 속성을 지정하되 해당 폰트가 없으면 승인 불가. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. Table paragraph 1.15배, 셀 여백을 명시하고 표 후 문단과 간격을 확보. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
 
 ## 퀴즈 구현 세부 규칙
 - `Quiz Question`, `Quiz Option`, `Quiz Hint`, `Quiz Explanation Card` 스타일을 분리한다.
@@ -61,4 +61,4 @@
 - Checklist는 한 셀 테두리/음영 또는 문단 그룹 박스로 구현; 내용이 한 페이지보다 작을 때만 전체 keepTogether/cantSplit. 실제 체크박스 content control과 선택 상태를 유지한다. 일반 표를 Figure 대신 쓰지 않는다.
 
 ## Rev.1 아이콘 및 체크박스 구현
-`Icon_Rendering_Standard.md`에 따라 정적 도형은 SVG/Word 도형 또는 호환 PNG로 구현한다. 실제 입력용 Word Content Control은 상태 글리프 지원 및 선택·해제·저장 후 유지 검증을 별도로 수행한다. 검증 실패 시 정적 표시를 실제 입력 기능이라고 주장하지 않는다. 문서 본문 글꼴 및 원형 숫자 선택지는 기존 규격 유지.
+[Icon Rendering Standard](Icon_Rendering_Standard.md)의 정적 도형 구현, Word Content Control 기능 검증 및 미충족 시 보고 절차를 적용합니다. 문서 본문 글꼴 및 원형 숫자 선택지는 기존 규격을 유지합니다.
