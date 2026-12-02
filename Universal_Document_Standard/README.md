@@ -17,6 +17,21 @@
 
 절마다 DOCX를 따로 만든 뒤, 승인된 파일을 첨부하고 **“1.1~1.3을 Chapter 1 통합 Word로 취합해 주세요”**라고 요청할 수 있습니다. 취합 시 절 순서를 확인하고 Figure 번호·본문 참조·목차·페이지 번호를 함께 갱신합니다.
 
+## 기능별 사용 예문
+
+표준 ZIP과 각 예문에서 지정한 원본을 첨부한 뒤, 요청문을 복사해 사용하세요.
+
+| 예문 | 쓰는 경우 |
+|---|---|
+| [기술 교재 제작 · `Regenerate`](examples/AI_Engineering_Request.md) | PDF 등 원본에서 새 Word 제작 |
+| [기존 교재 서식 수정 · `Format_Only`](examples/AI_Engineering_Revision_Request.md) | 퀴즈·해설·코드 서식 변경 |
+| [가독성 개정 · `Editorial_Revision`](examples/Editorial_Revision_Request.md) | 내용을 보존하며 문단과 흐름 편집 |
+| [콘텐츠 추가 · `Content_Development`](examples/Content_Development_Request.md) | 승인한 범위에 예제와 복습 문제 추가 |
+| [절별 DOCX 취합 · `Assemble`](examples/AI_Engineering_Assembly_Request.md) | 번호와 참조를 맞춰 한 권으로 통합 |
+| [비즈니스 보고서](examples/Business_Report_Request.md) | 비교표와 출처를 포함한 보고서 |
+| [제품 명세](examples/Product_Specification_Request.md) | 요구사항과 테스트의 대응을 보존한 명세 |
+| [제출 전 렌더 검수](examples/Render_QA_Request.md) | PDF 및 페이지별 검수 결과 |
+
 ## 구성
 
 | 위치 | 역할 |
@@ -26,7 +41,7 @@
 | [profiles](profiles/) | 문서 유형별 예외와 콘텐츠 패턴 |
 | [workflows](workflows/) | 원본 대조, Word 제작, 레이아웃 최적화와 개정 절차 |
 | [quality](quality/) | 구조·렌더 검수, 점수 산정 및 합격 판정 |
-| [examples](examples/) | [신규 교재 제작](examples/AI_Engineering_Request.md), [기존 교재 서식 개정](examples/AI_Engineering_Revision_Request.md) |
+| [examples](examples/) | 기능별 요청문, 필요한 입력과 기대 결과 |
 | [변경 이력](CHANGELOG.md) | 배포 기록 |
 
 ## 파일 트리
@@ -44,8 +59,14 @@ Universal_Document_Standard/
 │   ├── Visual_Standard.md
 │   └── Word_Implementation.md
 ├── examples/
+│   ├── AI_Engineering_Assembly_Request.md
 │   ├── AI_Engineering_Request.md
-│   └── AI_Engineering_Revision_Request.md
+│   ├── AI_Engineering_Revision_Request.md
+│   ├── Business_Report_Request.md
+│   ├── Content_Development_Request.md
+│   ├── Editorial_Revision_Request.md
+│   ├── Product_Specification_Request.md
+│   └── Render_QA_Request.md
 ├── profiles/
 │   ├── Business_Report.md
 │   ├── Product_Specification.md
