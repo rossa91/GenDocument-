@@ -1,4 +1,4 @@
-# Universal Document Standard v4.3 Rev.1
+# Universal Document Standard v0.0
 
 승인된 콘텐츠를 보존하면서 문서 유형에 맞는 서식과 페이지 구성을 적용하고, 편집 가능한 Word와 검수 증거를 만드는 표준입니다. [MAIN.md](MAIN.md)를 제작 에이전트 또는 편집자에게 전달하고 원본과 작업 범위를 함께 지정합니다.
 
@@ -25,9 +25,8 @@
 | [workflows](workflows/) | 원본 대조, Word 제작, 레이아웃 최적화와 개정 절차 |
 | [quality](quality/) | 구조·렌더 검수, 점수 산정 및 합격 판정 |
 | [examples](examples/) | [신규 교재 제작](examples/AI_Engineering_Request.md), [기존 교재 서식 개정](examples/AI_Engineering_Revision_Request.md) |
-| [legacy](legacy/) | 보관된 v3.0 규격. 현행 작업 참조는 MAIN.md에서 선택 |
-| [변경 이력](CHANGELOG_v4.3.md) | 버전별 변경 근거 |
+| [변경 이력](CHANGELOG.md) | 배포 기록 |
 
 ## 검증 상태
 
-[Rev3 교재 Pilot](quality/Rev3_Pilot_Review.md)은 과거 검토 기록입니다. [참고 PNG](references/)는 비교 시안입니다. 교재 복합 샘플, UNHWA 보고서 회귀, 제품 명세 샘플의 승인 상태와 개별 산출물의 렌더 검증은 [합격 기준](quality/Acceptance_Criteria.md)에 따라 실제 증거로 판정합니다.
+[참고 PNG](references/)는 비교 시안입니다. 각 프로필의 적용 결과와 개별 산출물의 렌더 검증은 [합격 기준](quality/Acceptance_Criteria.md)에 따라 실제 증거로 판정합니다. 이 초기 배포에서 별도의 프로필별 Word 렌더 검증은 수행하지 않았습니다.

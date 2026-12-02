@@ -1,4 +1,4 @@
-# Page Quality Evaluator v4.3 — 100점
+# 페이지 품질 평가 — 100점
 
 Document Evaluator를 대체하지 않는 추가 평가. 최종 렌더의 모든 실제 페이지를 대상으로 하며 표지 등 특수 페이지도 해당 항목 기준을 적용한다.
 
@@ -23,6 +23,6 @@ Document Evaluator를 대체하지 않는 추가 평가. 최종 렌더의 모든
 page | section | PL | object IDs | D% | U%(측정/추정) | 6개 영역 점수 | total | exception | hard gates | evidence | defect/fix | re-render hash/status.
 전체 렌더 및 실제 읽기 배율 검수 전에는 최종 점수/승인 주장 금지. 사용자 시각 승인 별도.
 
-## Rev.1 아이콘 게이트 연계
+## 아이콘 게이트 연계
 
 가독성 및 시각 위계 항목에 아이콘 판독성과 상태 의미를 포함한다. 배점 변경 없음. F12 FAIL/N/V는 점수와 무관하게 승인 보류. 원본 상태/아이콘 매핑 및 최종 페이지의 실제 읽기 배율 증거 기록.

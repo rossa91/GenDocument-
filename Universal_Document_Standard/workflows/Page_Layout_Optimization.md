@@ -17,6 +17,6 @@ Page plan: section | planned page | PL/CP/TP | block/object IDs | estimated heig
 Iteration log: version/hash | page | defect ID | observed evidence | root cause | fix | new render evidence | gate | status.
 최종 페이지 점수표는 Page_Quality_Evaluator 참조. 파일의 규격 정의만으로 실제 적용 완료를 주장하지 않는다.
 
-## Rev.1 아이콘 검증 루프
+## 아이콘 검증 루프
 
 Semantic Analysis에서 아이콘 인벤토리 작성, Word Generation에서 도형/입력 컨트롤 구분, Render/Evaluate에서 F12 적용, Fix에서 원본 의미 보존 하에 아이콘 국소 복구, Re-render에서 실제 상태별 시각 회귀 검증. 실패 또는 미검수 시 승인 보류.

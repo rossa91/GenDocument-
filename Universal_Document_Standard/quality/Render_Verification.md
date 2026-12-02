@@ -20,6 +20,6 @@ QA 로그 필수 열: page/object ID, gate, PASS/FAIL/N/A/N/V, evidence, fix, re
 
 F8 Page Composition: 페이지별 실제 D/U 및 PL 패턴, 의미 단위 연결·고립 제목·공백·밀도·라벨 판독 검토. F9 Navigation: H2 앞 명시적 break 존재, 실제 시작 페이지, 목차→제목 및 제목→목차 대상/클릭 검증, 별도 복귀 문구 없음. F10 Comparison/Checklist: 파랑/빨강 라벨·배경·강조선, 체크리스트 박스 및 기존 체크박스 상태, 퀴즈·코드 보존 확인. F11 State mapping: 모든 유한 상태 또는 대량 조합의 전체 규칙과 대표 상태, 입력 경계 및 계산 검증. 최종 페이지 점수표와 수정 후 렌더 증거 연결.
 
-## F12 Icon Rendering (Rev.1 공통 Hard Gate)
+## F12 Icon Rendering (공통 필수 기준)
 
 [아이콘 표준](../core/Icon_Rendering_Standard.md)의 인벤토리와 검수 절차 적용. 모든 아이콘 포함 Figure/표/체크리스트를 실제 읽기 배율에서 확인한다. 깨진 글리프 사각형, 의도하지 않은 X, 누락/잘림, 상태/라벨 불일치가 하나라도 있으면 FAIL. 실제 입력 기능은 Word 조작·저장 후 확인, 미검수는 N/V. 수정 후 최종 렌더 증거 필수. F3과 독립적으로 확인하며 중복 가산하지 않는다.
