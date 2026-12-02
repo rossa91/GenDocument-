@@ -1,8 +1,9 @@
-# GenDocument-
-GenDocument .md 
+# GenDocument
 
-## AI Engineering Word 문서
+**문서 제작 표준 v0.0 · 초기 배포**
 
-- [AI Engineering Chapter 1 통합 Word 원본](output/AI_Engineering_Chapter_1_Merged.docx) — Chapter 1 원고 작성 및 원본 대조에 사용하는 참조 문서입니다.
-- [AI Engineering Chapter 1.6 Word 문서](output/AI_Engineering_CH01_1.6.docx) — 1.6절까지 작성한 결과물을 참고할 때 사용하는 문서입니다.
-- [AI Engineering Chapter 1.7 통합 Rev3](output/AI_Engineering_CH01_1.7_Integrated_Rev3.docx)
+승인된 원고를 편집 가능한 Word 문서로 제작하거나 기존 Word를 개정하기 위한 문서 표준입니다. 공통 서식, 문서 유형별 규칙, 제작 절차, 최종 렌더 검수 기준을 제공합니다.
+
+- [표준 소개 및 지원 범위](Universal_Document_Standard/README.md)
+- [제작 요청의 시작점](Universal_Document_Standard/MAIN.md)
+- [AI Engineering Word 산출물](output/) — 원본, 절별 결과물, 통합본 및 개정본
