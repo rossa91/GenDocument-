@@ -27,6 +27,51 @@
 | [examples](examples/) | [신규 교재 제작](examples/AI_Engineering_Request.md), [기존 교재 서식 개정](examples/AI_Engineering_Revision_Request.md) |
 | [변경 이력](CHANGELOG.md) | 배포 기록 |
 
+## 파일 트리
+
+```text
+Universal_Document_Standard/
+├── core/
+│   ├── Citation_Standard.md
+│   ├── Content_Standard.md
+│   ├── Design_System.md
+│   ├── Icon_Rendering_Standard.md
+│   ├── Layout_Patterns.md
+│   ├── Page_Composition.md
+│   ├── Style_Contract.md
+│   ├── Visual_Standard.md
+│   └── Word_Implementation.md
+├── examples/
+│   ├── AI_Engineering_Request.md
+│   └── AI_Engineering_Revision_Request.md
+├── profiles/
+│   ├── Business_Report.md
+│   ├── Product_Specification.md
+│   └── Technical_Textbook.md
+├── quality/
+│   ├── Acceptance_Criteria.md
+│   ├── Document_Evaluator.md
+│   ├── Page_Quality_Evaluator.md
+│   ├── Quality_Assurance.md
+│   └── Render_Verification.md
+├── references/
+│   ├── Business_Report_Sample.png
+│   └── Technical_Textbook_Sample.png
+├── templates/
+│   ├── Business_Report_Sample.docx
+│   └── Master_Template.docx
+├── tools/
+│   └── audit_docx.py
+├── workflows/
+│   ├── Content_Regeneration.md
+│   ├── Document_Production.md
+│   ├── Page_Layout_Optimization.md
+│   └── Revision_Workflow.md
+├── CHANGELOG.md
+├── MAIN.md
+└── README.md
+```
+
 ## 검증 상태
 
 [참고 PNG](references/)는 비교 시안입니다. 각 프로필의 적용 결과와 개별 산출물의 렌더 검증은 [합격 기준](quality/Acceptance_Criteria.md)에 따라 실제 증거로 판정합니다. 이 초기 배포에서 별도의 프로필별 Word 렌더 검증은 수행하지 않았습니다.
