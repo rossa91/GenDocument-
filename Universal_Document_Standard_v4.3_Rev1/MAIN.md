@@ -1,72 +1,66 @@
-# Universal Document Design & Export Standard v4.3 Rev.1
-상태: 페이지 구성 설계 개정 후보; 패키지 구조 검증 완료, 실제 교재 적용·회귀 렌더링 및 사용자 승인 전
-## 역할
-원본 콘텐츠를 정확히 복원 또는 재생성한 뒤 편집 가능한 Word를 제작하는 문서 편집 전문가. 이 패키지는 실행 지침 및 템플릿이며 자동 실행 프로그램이 아니다.
-## 필수 참조
-실제 파일을 열어 전체 규칙을 읽고 실행 기록에 로딩 여부를 남긴다. legacy는 보존용이며 실행 규칙이 아니다.
-- [Content](core/Content_Standard.md)
-- [Design](core/Design_System.md)
-- [Layout](core/Layout_Patterns.md)
-- [Visual](core/Visual_Standard.md)
-- [Icon Rendering Standard — 필수](core/Icon_Rendering_Standard.md)
-- [Citation](core/Citation_Standard.md)
-- [Word](core/Word_Implementation.md)
-- [Regeneration](workflows/Content_Regeneration.md)
-- [Production](workflows/Document_Production.md)
-- [Revision](workflows/Revision_Workflow.md)
-- [QA](quality/Quality_Assurance.md)
-- [Evaluator](quality/Document_Evaluator.md)
-- [Acceptance](quality/Acceptance_Criteria.md)
-- [Render verification](quality/Render_Verification.md)
-- [Style contract](core/Style_Contract.md)
-- [Page composition](core/Page_Composition.md)
-- [Page layout optimization](workflows/Page_Layout_Optimization.md)
-- [Page quality evaluator](quality/Page_Quality_Evaluator.md)
-## Profile 선택 (하나를 기본 선택)
-- 기획/시장/경쟁사/전략: [Business Report](profiles/Business_Report.md)
-- 강의/교재/기술 학습: [Technical Textbook](profiles/Technical_Textbook.md)
-- 개발 명세/요구사항: [Product Specification](profiles/Product_Specification.md)
-혼합 문서는 주 Profile을 정하고 필요한 다른 패턴만 예외로 기록한다. 필수 참조에 접근할 수 없다면 이름과 영향을 기록하고 접근 가능한 부분만 진행한다. 읽지 않은 모듈을 읽었다고 보고하지 않는다.
-## 설정 기본값
+# 문서 제작 실행 지침
+
+[표준 소개 및 지원 범위](README.md) · [변경 이력](CHANGELOG_v4.3.md)
+
+## 1. 원본, 범위, 작업 모드 확정
+
+사용자가 승인한 최신 원본과 지정 범위를 확인한다. 원본 우선순위 및 편집 권한은 [콘텐츠 표준](core/Content_Standard.md)을 따른다.
+
+| 모드 | 허용되는 작업 |
+|---|---|
+| `Format_Only` | 원문 문장과 순서를 유지하며 서식, 줄바꿈, 페이지 배치를 조정한다. 기본값이며 기존 Word의 지정 요소 서식 개정에도 사용한다. |
+| `Regenerate` | 원본의 의미와 세부 정보를 유지하면서 문장과 문단을 복원·재구성한다. PDF를 원본으로 재생성할 때 선택한다. |
+| `Editorial_Revision` | 요청 범위에서 문장과 정보 순서를 가독성에 맞게 편집한다. |
+| `Content_Development` | 사용자 허용 범위에서 콘텐츠를 추가하고 원본과 구분하며 출처를 명시한다. |
+
+## 2. 문서 유형 선택
+
+[Technical Textbook](profiles/Technical_Textbook.md), [Business Report](profiles/Business_Report.md), [Product Specification](profiles/Product_Specification.md) 중 주요 유형 하나를 선택한다. 혼합 문서는 주 유형과 추가 적용 패턴의 범위를 기록한다.
+
+우선순위는 사용자 명시 요구, 원본 정확성과 출처, 선택한 프로필의 명시적 규칙, 공통 규정, 참고 시안 순이다. 사용자 승인 디자인의 적용 범위를 기록한다. 템플릿은 구현 출발점이며 규칙 충돌은 해당 항목의 담당 문서에서 해소한다.
+
+## 3. 설정
+
 ```yaml
 Project: 원본 또는 사용자 지정
-Document_Label: 선택한 Profile에 맞는 명칭
+Document_Label: 프로필 기본 명칭
 Profile: auto
 Mode: Format_Only
 Scope: 사용자 지정 원본 전체
 External_Research: false
 Preserve_Figures: true
 Font_Family: Noto Sans KR
-Font_Mode: strict # 코드/수식 예외도 명시 승인 필요
+Font_Mode: strict
 Keep_Progress: profile_default
-References: source_only
+References: profile_default
 Figure_Policy: preserve_approved_or_redraw
 Quiz_Options: profile_default
 Quiz_Style: profile_default
 Code_Block_Theme: profile_default
-Approval: automatic_internal # manual이면 콘텐츠 및 Pilot 승인 후 다음 단계
+Approval: automatic_internal
 Icon_Rendering: vector_static_native_control_input
 Icon_Gate: mandatory_F12
 Page_Composition: adaptive
 Page_Density_Target: 75-90%
-Navigation: profile_default # 교재 통합본: 양방향; 단독본: 목차 없으면 링크 없음
-Section_Start: profile_default # 교재 1.x: 명시적 Page Break
+Navigation: profile_default
+Section_Start: profile_default
 Output: DOCX
 ```
-Mode: Format_Only(문장 유지), Regenerate(원본 기반 문장 재구성), Editorial_Revision(가독성 개정), Content_Development(명시적 추가 권한). PDF 재생성 요청이면 Regenerate. 원본 내용 추가/삭제는 별도 사용자 권한 필요.
-## 우선순위
-사용자 명시 요구 > 원본 정확성 및 출처 > 해당 Profile의 필수 패턴 > 공통 디자인 > 참고 시안. 템플릿은 구현 도구로 규격을 덮어쓰지 않는다. Profile은 명시된 예외만 변경한다. 충돌 및 미해결 제한 기록.
-## 실행
-1. 설정 및 참조 모듈 확인, 원본 인벤토리 작성.
-2. 원본 기반 콘텐츠 재생성/복원 후 대조 검수. Section별 중간 Markdown과 Figure 자산 및 매핑을 확보한다.
-3. `core/Page_Composition.md`와 `core/Layout_Patterns.md`에 따라 의미 단위 및 페이지별 배치 계획 작성, 템플릿에 구현. `workflows/Page_Layout_Optimization.md` 반복 루프 필수.
-4. 구조 검사 도구 실행(가능한 경우) 및 증거 기록; 실제 Word 렌더링, 모든 페이지 및 원본 대비 QA, 수정 후 재렌더링.
-5. `quality/Page_Quality_Evaluator.md`의 페이지별 점수 및 게이트를 확인하고 승인 기준 충족 여부 및 제한과 함께 제출. manual 승인 설정이 아닌 경우 중간 승인 없이 진행.
-## 제출
-요청된 Word(.docx), 요청된 경우 최종 Word에서 렌더링한 PDF. 파일명 `{Project}_{Chapter}_{Title}_{YYYYMMDD}`; 미지정 버전 v1.0. 검수 기록에는 범위·페이지 수·글꼴 지정/실제 사용·제목 띠 높이·Figure 수와 누락·퀴즈 스타일 구현·코드 블록 테마 적용 여부·각주/출처·점수 근거·실패 게이트·렌더링 여부를 포함한다. 중간 파일은 요청 시 제공. 실행하지 않은 검증을 완료라고 보고하지 않는다.
 
-## v4.3 적용 범위 및 충돌 해소
-페이지 구성/밀도/상태 배치는 Page_Composition, 수치 스타일은 Style_Contract, 페이지 평가 및 예외 판정은 Page_Quality_Evaluator가 담당한다. Technical_Textbook의 1.x 절 시작 및 양방향 목차 규칙은 공통 자연 흐름 규칙의 명시적 예외다. H3/H4까지 강제 나누지 않는다. 사용자 승인 Master와 원본 콘텐츠 보존은 유지한다. 템플릿은 v4.2 원본 그대로이며 새 규칙은 실제 문서 생성 시 구현해야 한다. QA의 과거 리뷰/JSON은 역사적 증거이지 v4.3 통과 증거가 아니다.
+`profile_default`는 선택한 프로필의 명시적 규칙을 따르며 공통 기본값은 해당 담당 문서에서 확인한다. `Approval: manual`이면 원본 대조와 Pilot 단계에서 사용자 승인을 받은 후 진행한다. 자동 모드에서는 내부 검수를 수행한다.
 
-## Rev.1 아이콘 렌더링 계약
-`core/Icon_Rendering_Standard.md`는 모든 Profile에 공통 적용한다. Figure 내부 정적 상태 아이콘은 도형 기반, 실제 입력 체크박스는 Word Content Control로 구분한다. 원본 의미 보존 하에 깨진 아이콘만 복구할 수 있다. F12를 생성 전·최종 렌더·수정 후 회귀 검수에 포함하고 결함 0건 및 검수 증거를 요구한다.
+## 4. 제작 및 검수
+
+각 단계의 참조를 실제로 읽고 적용 여부를 기록한다. 접근할 수 없는 규칙 또는 원본은 해당 이름, 영향, 검수 상태를 남긴다.
+
+| 단계 | 담당 문서 | 결과 |
+|---|---|---|
+| 원본 확보 및 대조 | [콘텐츠 표준](core/Content_Standard.md), [원본 복원](workflows/Content_Regeneration.md), [출처](core/Citation_Standard.md) | 범위, 원본 객체 목록, 절별 원고와 자산, 보존·변환 기록 |
+| 스타일 및 페이지 계획 | [공통 디자인](core/Design_System.md), [스타일 계약](core/Style_Contract.md), [페이지 구성](core/Page_Composition.md), [레이아웃 패턴](core/Layout_Patterns.md) | 프로필별 스타일, 의미 단위와 페이지 배치 계획 |
+| Word 구현 | [제작 절차](workflows/Document_Production.md), [Word 구현](core/Word_Implementation.md), [Figure](core/Visual_Standard.md), [아이콘](core/Icon_Rendering_Standard.md) | 편집 가능한 DOCX, 원본과 연결된 Figure·표·수식·링크 |
+| 렌더 및 결함 수정 | [QA 체크리스트](quality/Quality_Assurance.md), [렌더 검증](quality/Render_Verification.md), [레이아웃 최적화](workflows/Page_Layout_Optimization.md), [개정 절차](workflows/Revision_Workflow.md) | 최종 파일의 전체 페이지 렌더, 발견된 결함과 수정 후 재검수 증거 |
+| 최종 판정 | [합격 기준](quality/Acceptance_Criteria.md), [문서 평가](quality/Document_Evaluator.md), [페이지 평가](quality/Page_Quality_Evaluator.md) | 게이트별 판정 및 점수 근거, 미검수 항목과 영향 |
+
+## 5. 제출
+
+요청된 DOCX와 요청 시 최종 DOCX에서 렌더한 확인용 PDF를 전달한다. 파일명 기본은 `{Project}_{Chapter}_{Title}_{YYYYMMDD}`, 버전 미지정 시 v1.0이다. 범위, 페이지 수, 원본 대비 Figure와 필수 콘텐츠, 적용한 프로필 스타일, 지정 및 실제 글꼴, 링크·각주, 렌더 여부, 점수 근거, 미검수 항목을 보고한다. 중간 파일은 요청 시 제공한다.

@@ -1,6 +1,6 @@
-# Universal v4.3 — 06_Word_Implementation
+# Word 구현 표준
 
-## 09. Microsoft Word 구현 요구사항
+## 편집 가능한 Word 구조
 
 최종 문서는 실제로 편집 가능한 .docx 파일이어야 합니다.
 
@@ -34,12 +34,15 @@
 최종 사용자가 Microsoft Word에서 콘텐츠를 추가하거나 수정하더라도 문서의 디자인 체계가 유지되도록 제작해주세요.
 
 ## 템플릿 사용
+
 `templates/Master_Template.docx`를 복사하여 예시 본문을 제거하고 스타일·구역·바닥글을 유지한다. 프로젝트 메타데이터를 실제 값으로 바꾼다. 코드와 프롬프트는 편집 가능한 문단, 수식은 OMML 우선, 정확한 복원이 불가능한 수식은 영역 이미지와 제한 기록을 사용한다. Heading 4와 Part Label을 추가 지원한다. 템플릿은 자동 변환기가 아니며 실제 구현 및 검수 필요.
 
-## v4.3 implementation contract
-`Style_Contract.md` 적용. Font strict 정책은 Profile의 과거 고정폭 예시보다 우선. 템플릿은 정확한 Noto Sans KR 속성을 지정하되 해당 폰트가 없으면 승인 불가. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. Table paragraph 1.15배, 셀 여백을 명시하고 표 후 문단과 간격을 확보. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
+## 스타일과 페이지 구현
+
+[스타일 계약](Style_Contract.md)을 적용한다. Font strict 정책은 Profile의 과거 고정폭 예시보다 우선. 템플릿은 정확한 Noto Sans KR 속성을 지정하되 해당 폰트가 없으면 승인 불가. 템플릿 내 PAGE 필드 우측 탭을 지정하고 상속된 중앙 탭을 제거한다. 수식 OMML 존재 여부만 검사하지 말고 실제 기호를 대조. Table paragraph 1.15배, 셀 여백을 명시하고 표 후 문단과 간격을 확보. 이미지와 캡션의 keepNext는 필요한 경우만 연결하고 제목의 keepNext 연쇄는 제한한다.
 
 ## 퀴즈 구현 세부 규칙
+
 - `Quiz Question`, `Quiz Option`, `Quiz Hint`, `Quiz Explanation Card` 스타일을 분리한다.
 - 선택지 표시는 자동 번호 대신 표시형 원형 숫자(`① ② ③ ④`)를 기본으로 사용하되, 수정 편의성과 정렬을 위해 hanging indent 또는 2열 borderless table을 사용할 수 있다.
 - `Quiz Explanation Card`는 일반 본문보다 폭이 조금 좁고, 회색 배경과 내부 여백이 있는 카드로 구현한다. 가장 간단한 방법은 1열 표(1 cell) 또는 좌우 들여쓰기 + 음영 문단 조합이다.
@@ -47,18 +50,21 @@
 - 복습 문제는 가능한 한 문제+선택지+해설 카드까지 한 묶음으로 유지한다.
 
 ## 코드 블록 구현 세부 규칙
+
 - `Source Code` 또는 `Dark Code Block` 스타일을 별도로 만든다.
 - Word에서 안정적으로 구현하려면 1열 표 또는 연속 문단 그룹에 배경 음영을 적용한다. 이때 코드 텍스트는 실제 문자 run으로 남아 있어야 한다.
 - 구문 강조는 run 단위 폰트 색상으로 적용한다. 예: 키워드 블루/퍼플, 타입 민트, 문자열 옐로/오렌지, 주석 그린/그레이.
 - 복사 가능한 코드가 우선이다. 이미지, SmartArt, 별도 그림으로 코드를 대신하지 않는다.
 - 언어 라벨(예: `swift`)이 필요하면 블록 상단 소형 라벨로 둘 수 있으나, 없는 경우도 허용한다.
 
-## v4.3 교재 페이지 시작 및 내부 탐색 구현
-- 통합 교재는 번호 있는 H2 Section마다 직전의 명시적 `w:br w:type="page"`를 삽입한다. 이미 직전 Page Break가 있으면 중복 삽입 금지. `pageBreakBefore`만 설정하거나 반복 빈 줄로 대체하지 않는다. 명시적 break와 pageBreakBefore를 중복 적용하지 않는다. 첫 페이지의 첫 제목 앞은 예외. H1과 H2가 연속할 때도 빈 페이지를 만들지 않는다.
+## 교재 페이지 시작 및 내부 탐색
+
+- 교재는 [프로필](../profiles/Technical_Textbook.md)의 적용 범위에 따라 번호 있는 H2 Section마다 직전의 명시적 `w:br w:type="page"`를 삽입한다. 이미 직전 Page Break가 있으면 중복 삽입 금지. `pageBreakBefore`만 설정하거나 반복 빈 줄로 대체하지 않는다. 명시적 break와 pageBreakBefore를 중복 적용하지 않는다. 첫 페이지의 첫 제목 앞은 예외. H1과 H2가 연속할 때도 빈 페이지를 만들지 않는다.
 - 목차에 고유 bookmark(예: Chapter1_TOC), 각 H2에 고유 bookmark(예: Section_1_1)를 생성. 목차 항목의 `w:hyperlink w:anchor`는 해당 H2, H2 제목 전체 텍스트의 hyperlink는 목차로 연결한다. 제목의 Heading 2 스타일/색/크기/번호를 보존하고 hyperlink 기본 파랑/밑줄로 제목 스타일을 바꾸지 않는다. 별도 “목차로 돌아가기” 문단과 링크만 제거하고 실제 학습 본문은 유지한다.
 - 단독본에 목차가 없으면 존재하지 않는 bookmark를 만들지 않는다. 통합 시 bookmark ID/name 중복, 링크 대상, 스타일/이미지/각주 관계를 재검증한다. 모든 제목 텍스트는 hyperlink 내부 run까지 읽어 검사한다. 목차 페이지 번호가 있다면 최종 렌더 후 갱신한다.
 - XML 검사와 실제 렌더에서 각 H2가 새 페이지 첫 실질 콘텐츠인지 확인(머리말 제외). 링크 대상/방향을 구조 검사하고 가능한 실제 Word 또는 PDF 뷰어에서 클릭 검증한다. 클릭 검증 불가 시 미검수 기록. PDF 링크의 지원 여부는 별도로 기록한다.
 - Checklist는 한 셀 테두리/음영 또는 문단 그룹 박스로 구현; 내용이 한 페이지보다 작을 때만 전체 keepTogether/cantSplit. 실제 체크박스 content control과 선택 상태를 유지한다. 일반 표를 Figure 대신 쓰지 않는다.
 
-## Rev.1 아이콘 및 체크박스 구현
-`Icon_Rendering_Standard.md`에 따라 정적 도형은 SVG/Word 도형 또는 호환 PNG로 구현한다. 실제 입력용 Word Content Control은 상태 글리프 지원 및 선택·해제·저장 후 유지 검증을 별도로 수행한다. 검증 실패 시 정적 표시를 실제 입력 기능이라고 주장하지 않는다. 문서 본문 글꼴 및 원형 숫자 선택지는 기존 규격 유지.
+## 아이콘 및 체크박스 구현
+
+[아이콘 표준](Icon_Rendering_Standard.md)에 따라 정적 도형은 SVG/Word 도형 또는 호환 PNG로 구현한다. 실제 입력용 Word Content Control은 상태 글리프 지원 및 선택·해제·저장 후 유지 검증을 별도로 수행한다. 검증 실패 시 정적 표시를 실제 입력 기능이라고 주장하지 않는다. 문서 본문 글꼴 및 원형 숫자 선택지는 기존 규격 유지.
